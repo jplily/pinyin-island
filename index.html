@@ -64,7 +64,10 @@
   <nav class="main-nav">
     <div class="nav-inner">
       <button class="nav-btn active" data-tab="tabMap">
-        <span>🗺️</span> 闯关地图
+        <span>🗺️</span> 难点闯关
+      </button>
+      <button class="nav-btn" data-tab="tabAlphabet">
+        <span>🔤</span> 顺序学拼音 <span class="nav-pill" id="alphabetProgressBadge">0/63</span>
       </button>
       <button class="nav-btn" data-tab="tabLab">
         <span>⚡</span> 易混PK台
@@ -89,6 +92,29 @@
     </div>
     <div class="islands-container" id="islandsContainer"></div>
   </main>
+
+  <!-- ========================================
+       TAB 1.5: 顺序学拼音 (63个声母/韵母/整体认读逐个攻破)
+  ========================================= -->
+  <section class="tab-panel" id="tabAlphabet">
+    <div class="section-intro">
+      <h2>🔤 顺序学拼音 · 63关逐个攻破</h2>
+      <p>按小学标准顺序（<strong>单韵母 → 声母 → 复韵母 → 鼻韵母 → 整体认读</strong>）挨个学习、逐个点亮！标有 <strong>🔥 日华重点</strong> 的字母记得多听两遍哦！</p>
+      <p class="ja-hint">小学校の順番どおりに全63個のピンインを1つずつクリアして図鑑をコンプリートしよう！</p>
+    </div>
+
+    <div class="alpha-summary-card">
+      <div class="alpha-summary-left">
+        <div class="alpha-summary-title">🏆 总攻破进度：<strong id="alphaDoneCount">0</strong> / 63</div>
+        <div class="alpha-progress-bar">
+          <div class="alpha-progress-fill" id="alphaProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+      <button class="btn-3d btn-orange" id="startNextAlphaBtn">🚀 立刻攻破下一个：a</button>
+    </div>
+
+    <div class="alpha-groups-wrap" id="alphaGroupsContainer"></div>
+  </section>
 
   <!-- ========================================
        TAB 2: 易混拼音 PK 实验室 + 盲听挑战
@@ -224,8 +250,22 @@
     </div>
   </div>
 
+  <!-- ========================================
+       顺序拼音逐个攻破弹窗
+  ========================================= -->
+  <div class="modal-overlay" id="alphabetModal">
+    <div class="lesson-modal-card">
+      <div class="lesson-modal-top">
+        <div style="font-weight:900; font-size:1.05rem; color:#EA580C;" id="alphaModalGroupTitle">单韵母特训</div>
+        <button class="modal-close-btn" id="closeAlphaBtn" title="关闭">&times;</button>
+      </div>
+      <div id="alphaModalBody"></div>
+    </div>
+  </div>
+
   <!-- 脚本按顺序加载 -->
   <script src="js/data.js"></script>
+  <script src="js/alphabet_data.js"></script>
   <script src="js/audio_manifest.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/app.js"></script>

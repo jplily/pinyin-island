@@ -19,6 +19,7 @@
     dailyChestDate: '',
     showJa: true,
     lessonStars: {}, // { lessonId: 1..3 }
+    conqueredPinyin: [], // ['py_a', 'py_o', ...]
     petXp: 0,
     ownedAccessories: ['hat_none', 'bg_meadow'],
     equippedHat: 'hat_none',
@@ -143,6 +144,10 @@
 
     const stage = getCurrentPetStage();
     document.getElementById('petLevelBadge').textContent = `Lv.${stage.level}`;
+    const alphaBadge = document.getElementById('alphabetProgressBadge');
+    if (alphaBadge) {
+      alphaBadge.textContent = `${(state.conqueredPinyin || []).length}/${getAllAlphabetItems().length}`;
+    }
 
     document.body.classList.toggle('hide-ja', !state.showJa);
     const jaBtn = document.getElementById('jaToggleBtn');
@@ -527,6 +532,206 @@
   }
 
   // ==========================================
+  // Tab 1.5: 顺序学拼音（63个逐个攻破）
+  // ==========================================
+  function getAllAlphabetItems() {
+    const list = [];
+    (window.PINYIN_ALPHABET || []).forEach(g => {
+      g.items.forEach(item => list.push({ ...item, groupTitle: g.title, groupColor: g.color }));
+    });
+    return list;
+  }
+
+  function getNextUnconqueredItem() {
+    const all = getAllAlphabetItems();
+    const done = new Set(state.conqueredPinyin || []);
+    return all.find(it => !done.has(it.id)) || all[0];
+  }
+
+  function renderAlphabet() {
+    const container = document.getElementById('alphaGroupsContainer');
+    if (!container) return;
+    const all = getAllAlphabetItems();
+    const doneSet = new Set(state.conqueredPinyin || []);
+    const nextItem = getNextUnconqueredItem();
+
+    document.getElementById('alphaDoneCount').textContent = doneSet.size;
+    const pct = Math.round((doneSet.size / Math.max(1, all.length)) * 100);
+    document.getElementById('alphaProgressFill').style.width = `${pct}%`;
+
+    const nextBtn = document.getElementById('startNextAlphaBtn');
+    if (doneSet.size >= all.length) {
+      nextBtn.textContent = '👑 63个拼音已全部攻破！随机复习';
+    } else {
+      nextBtn.textContent = `🚀 立刻攻破下一个：${nextItem.symbol}`;
+    }
+
+    container.innerHTML = '';
+    (window.PINYIN_ALPHABET || []).forEach(group => {
+      const gDone = group.items.filter(it => doneSet.has(it.id)).length;
+      const card = document.createElement('div');
+      card.className = 'alpha-group-card';
+      card.style.borderTop = `5px solid ${group.color}`;
+      card.innerHTML = `
+        <div class="alpha-group-head">
+          <div>
+            <h3>${group.title} <span class="ja-hint">${group.titleJa}</span></h3>
+            <p style="font-size:0.86rem; color:#4B5563; margin-top:3px;">${group.desc}</p>
+            <p class="ja-hint">${group.descJa}</p>
+          </div>
+          <div class="island-progress-pill" style="color:${group.color};">已攻破 ${gDone} / ${group.items.length}</div>
+        </div>
+        <div class="alpha-grid"></div>
+      `;
+
+      const grid = card.querySelector('.alpha-grid');
+      group.items.forEach(item => {
+        const isDone = doneSet.has(item.id);
+        const isNext = !isDone && nextItem && nextItem.id === item.id;
+        const tile = document.createElement('div');
+        tile.className = `alpha-tile ${isDone ? 'conquered' : ''} ${isNext ? 'next-target' : ''}`;
+        tile.innerHTML = `
+          ${item.jpHard ? '<span class="alpha-hard-dot" title="日语环境重点难点">🔥</span>' : ''}
+          <div class="alpha-symbol">${item.symbol}</div>
+          <div class="alpha-emoji">${item.emoji}</div>
+          <div class="alpha-status">${isDone ? '✅ 已攻破' : isNext ? '👉 下一个' : '点击学习'}</div>
+        `;
+        tile.addEventListener('click', () => {
+          window.soundFX.click();
+          openAlphabetModal({ ...item, groupTitle: group.title, groupColor: group.color });
+        });
+        grid.appendChild(tile);
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  function openAlphabetModal(item) {
+    const modal = document.getElementById('alphabetModal');
+    document.getElementById('alphaModalGroupTitle').textContent = `${item.groupTitle} · 逐个攻破`;
+    const body = document.getElementById('alphaModalBody');
+    const doneSet = new Set(state.conqueredPinyin || []);
+    const alreadyDone = doneSet.has(item.id);
+
+    const toneSection = item.tones
+      ? `
+        <div style="margin-top:14px;">
+          <h4 style="font-size:0.95rem; margin-bottom:6px;">🎢 四声点读台（3声、4声已特别放慢0.25秒，清晰好听！）</h4>
+          <div class="tone-pad-grid">
+            ${item.tones
+              .map(
+                (t, idx) => `
+              <button class="tone-pad-btn" data-tone-idx="${idx}">
+                <div class="tone-pad-label">${t.label}</div>
+                <div class="tone-pad-sub">${t.text} 🔊</div>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+      : `
+        <div style="margin-top:14px; background:#F0F9FF; border:2px solid #BAE6FD; border-radius:14px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:#0369A1;">🧩 拼读示范</div>
+            <div style="font-size:1.1rem; font-weight:900; color:#0F172A;">${item.sampleBlend}</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-3d btn-sky" id="alphaSamplePlayBtn" style="padding:8px 12px; font-size:0.85rem;">🔊 听示范词</button>
+            <button class="btn-3d btn-purple" id="alphaSampleSlowBtn" style="padding:8px 12px; font-size:0.85rem;">🐢 慢读</button>
+          </div>
+        </div>
+      `;
+
+    body.innerHTML = `
+      <div class="modal-hero-row">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="font-size:2.8rem;">${item.emoji}</div>
+          <div>
+            <div class="modal-big-pinyin">${item.symbol} ${item.jpHard ? '<span style="font-size:0.85rem; background:#FEE2E2; color:#B91C1C; padding:3px 8px; border-radius:999px; vertical-align:middle;">🔥 日华重点</span>' : ''}</div>
+            <div style="font-weight:800; color:#4B5563;">${item.mnemonic} <span class="ja-hint">｜${item.mnemonicJa}</span></div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-3d btn-sky" id="alphaPlayBtn">🔊 标准读音</button>
+          <button class="btn-3d btn-purple" id="alphaSlowBtn">🐢 慢速听清</button>
+        </div>
+      </div>
+
+      <div style="background:#F8FAFC; border:2px solid #E2E8F0; border-radius:14px; padding:12px 14px; font-weight:700; color:#334155; font-size:0.92rem;">
+        💡 发音要点：${item.tip}
+      </div>
+
+      ${toneSection}
+
+      <div style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn-3d btn-green" id="conquerAlphaBtn">
+          ${alreadyDone ? '✅ 已攻破！再复习打卡 (+3💎)' : '💥 我学会啦！攻破这个拼音 (+8💎 +10XP)'}
+        </button>
+        <button class="btn-3d btn-orange" id="goNextAlphaModalBtn">➡️ 攻破下一个拼音</button>
+      </div>
+    `;
+
+    modal.classList.add('open');
+    setTimeout(() => window.voiceEngine.speak(item.readText, false), 180);
+
+    document.getElementById('alphaPlayBtn').addEventListener('click', () => window.voiceEngine.speak(item.readText, false));
+    document.getElementById('alphaSlowBtn').addEventListener('click', () => window.voiceEngine.speak(item.readText, true));
+
+    if (item.tones) {
+      body.querySelectorAll('.tone-pad-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.toneIdx);
+          window.voiceEngine.speak(item.tones[idx].text, false);
+        });
+      });
+    } else {
+      const sp = document.getElementById('alphaSamplePlayBtn');
+      const ss = document.getElementById('alphaSampleSlowBtn');
+      if (sp) sp.addEventListener('click', () => window.voiceEngine.speak(item.sampleWord, false));
+      if (ss) ss.addEventListener('click', () => window.voiceEngine.speak(item.sampleWord, true));
+    }
+
+    document.getElementById('conquerAlphaBtn').addEventListener('click', () => {
+      if (!state.conqueredPinyin) state.conqueredPinyin = [];
+      const isNew = !state.conqueredPinyin.includes(item.id);
+      if (isNew) {
+        state.conqueredPinyin.push(item.id);
+        state.gems += 8;
+        state.petXp += 10;
+        window.soundFX.fanfare();
+        fireConfetti();
+      } else {
+        state.gems += 3;
+        state.petXp += 4;
+        window.soundFX.correct();
+      }
+      recordDailyProgress(1);
+      saveState();
+      renderHeaderAndDaily();
+      renderAlphabet();
+      renderPet();
+      document.getElementById('conquerAlphaBtn').textContent = '🎉 已成功攻破！点右边继续下一个 →';
+      document.getElementById('conquerAlphaBtn').disabled = true;
+    });
+
+    document.getElementById('goNextAlphaModalBtn').addEventListener('click', () => {
+      window.soundFX.click();
+      const all = getAllAlphabetItems();
+      const curIdx = all.findIndex(x => x.id === item.id);
+      const next = all[(curIdx + 1) % all.length];
+      openAlphabetModal(next);
+    });
+  }
+
+  function closeAlphabetModal() {
+    window.voiceEngine.stop();
+    document.getElementById('alphabetModal').classList.remove('open');
+  }
+
+  // ==========================================
   // Tab 2: 易混 PK 实验室 & 盲听抽考
   // ==========================================
   function renderContrastLab() {
@@ -803,9 +1008,18 @@
     document.getElementById('lessonModal').addEventListener('click', (e) => {
       if (e.target.id === 'lessonModal') closeLessonModal();
     });
+    document.getElementById('closeAlphaBtn').addEventListener('click', closeAlphabetModal);
+    document.getElementById('alphabetModal').addEventListener('click', (e) => {
+      if (e.target.id === 'alphabetModal') closeAlphabetModal();
+    });
+    document.getElementById('startNextAlphaBtn').addEventListener('click', () => {
+      window.soundFX.click();
+      openAlphabetModal(getNextUnconqueredItem());
+    });
 
     renderHeaderAndDaily();
     renderIslands();
+    renderAlphabet();
     renderContrastLab();
     renderPet();
   }
