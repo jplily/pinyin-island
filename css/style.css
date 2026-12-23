@@ -1391,3 +1391,423 @@ body.hide-ja .ja-hint {
     padding: 16px;
   }
 }
+
+/* ========================================
+   小回声魔镜 + 🥉🥈🥇三级精通印章 (4-7岁大按钮友好)
+========================================= */
+.medal-chip {
+  background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+.btn-kid-cta {
+  padding: 14px 22px;
+  font-size: 1.05rem;
+  border-radius: 18px;
+}
+
+.medal-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.medal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  border: 2px solid transparent;
+}
+
+.medal-pill.bronze {
+  background: #FFF7ED;
+  border-color: #FDBA74;
+  color: #9A3412;
+}
+
+.medal-pill.silver {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+  color: #334155;
+}
+
+.medal-pill.gold {
+  background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+/* 63拼音格子：三级印章视觉分化 */
+.alpha-tile.tier-1 {
+  background: linear-gradient(180deg, #FFFFFF, #FFF7ED);
+  border-color: #FDBA74;
+  box-shadow: 0 4px 0 #FB923C;
+}
+
+.alpha-tile.tier-1 .alpha-status {
+  color: #C2410C;
+}
+
+.alpha-tile.tier-2 {
+  background: linear-gradient(180deg, #FFFFFF, #F0F9FF);
+  border-color: #38BDF8;
+  box-shadow: 0 4px 0 #0284C7;
+}
+
+.alpha-tile.tier-2 .alpha-status {
+  color: #0369A1;
+}
+
+.alpha-tile.tier-3 {
+  background: linear-gradient(180deg, #FFFBEB, #FEF08A);
+  border-color: #F59E0B;
+  box-shadow: 0 4px 0 #D97706, 0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.alpha-tile.tier-3 .alpha-status {
+  color: #92400E;
+}
+
+.alpha-medal-badge {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* 弹窗内：三级印章进阶阶梯 */
+.medal-ladder {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.medal-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 14px;
+  background: #F8FAFC;
+  border: 2px dashed #CBD5E1;
+  color: #94A3B8;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.medal-step-icon {
+  font-size: 1.35rem;
+  filter: grayscale(1);
+  opacity: 0.45;
+  transition: all 0.2s;
+}
+
+.medal-step.earned {
+  border-style: solid;
+  color: #0F172A;
+}
+
+.medal-step.earned .medal-step-icon {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.medal-step.earned.step-bronze {
+  background: #FFF7ED;
+  border-color: #FB923C;
+  color: #9A3412;
+}
+
+.medal-step.earned.step-silver {
+  background: #F0F9FF;
+  border-color: #38BDF8;
+  color: #0369A1;
+}
+
+.medal-step.earned.step-gold {
+  background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+  border-color: #F59E0B;
+  color: #92400E;
+}
+
+.medal-step.current-goal {
+  border-color: #F97316;
+  background: #FFFBF4;
+  color: #EA580C;
+  animation: pulseBounce 1.5s infinite;
+}
+
+/* 小回声魔镜核心舞台 */
+.echo-mirror-card {
+  margin-top: 14px;
+  background: linear-gradient(145deg, #F0F9FF, #FDF4FF 55%, #FFF7ED);
+  border: 3px solid #BAE6FD;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.12);
+}
+
+.echo-mirror-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.echo-mirror-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #0369A1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.echo-target-tag {
+  background: #FFFFFF;
+  border: 2px solid #7DD3FC;
+  color: #0284C7;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+/* 魔镜声波律动窗口 */
+.mirror-stage {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid #E0F2FE;
+  border-radius: 18px;
+  padding: 12px 14px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.mirror-wave-bars {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.mirror-wave-bar {
+  width: 10px;
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38BDF8, #A855F7);
+  transition: height 0.08s ease, background 0.2s;
+}
+
+.mirror-stage.is-recording .mirror-wave-bar {
+  background: linear-gradient(180deg, #FB7185, #F97316);
+}
+
+.mirror-stage.is-comparing .mirror-wave-bar {
+  background: linear-gradient(180deg, #22C55E, #38BDF8);
+}
+
+.mirror-compare-lights {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.compare-lamp {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  background: #F1F5F9;
+  color: #94A3B8;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.compare-lamp.active-teacher {
+  background: #E0F2FE;
+  border-color: #38BDF8;
+  color: #0369A1;
+  transform: scale(1.06);
+}
+
+.compare-lamp.active-child {
+  background: #FEF3C7;
+  border-color: #F59E0B;
+  color: #B45309;
+  transform: scale(1.06);
+}
+
+.mirror-status-msg {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #334155;
+  min-height: 24px;
+}
+
+/* 4-7岁超大圆润操作按钮 */
+.mirror-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-mic-big {
+  min-width: 190px;
+  padding: 14px 22px;
+  font-size: 1.05rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FF7B54, #F97316);
+  color: #fff;
+  border: none;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #C2410C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.14s;
+}
+
+.btn-mic-big:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #C2410C;
+}
+
+.btn-mic-big.recording {
+  background: linear-gradient(135deg, #EF4444, #EC4899);
+  box-shadow: 0 5px 0 #B91C1C;
+  animation: micPulse 0.9s infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 5px 0 #B91C1C, 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50% { transform: scale(1.03); box-shadow: 0 5px 0 #B91C1C, 0 0 0 12px rgba(239, 68, 68, 0); }
+}
+
+.btn-compare-big {
+  min-width: 195px;
+  padding: 14px 20px;
+  font-size: 1.02rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #22C55E, #10B981);
+  color: #fff;
+  border: none;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #15803D;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.14s;
+}
+
+.btn-compare-big:disabled {
+  background: #CBD5E1;
+  box-shadow: 0 4px 0 #94A3B8;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.btn-compare-big.highlight-pulse {
+  animation: pulseBounce 1.15s infinite;
+}
+
+.btn-myvoice-mini {
+  padding: 12px 15px;
+  font-size: 0.9rem;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: #475569;
+  border: 2px solid #CBD5E1;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #CBD5E1;
+}
+
+.btn-myvoice-mini:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 成长型温暖夸奖气泡 */
+.praise-bubble {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #FEF9C3, #FFEDD5);
+  border: 2px solid #FDBA74;
+  border-radius: 16px;
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #9A3412;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: popIn 0.28s ease;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.94) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.tone-pad-btn.active-tone {
+  border-color: #F97316;
+  background: #FFF7ED;
+  box-shadow: 0 4px 0 #FB923C;
+}
+
+.alpha-bottom-actions {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-upgrade-medal {
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 18px;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #F59E0B, #EAB308);
+  color: #fff;
+  box-shadow: 0 5px 0 #B45309;
+}
+
+@media (max-width: 560px) {
+  .btn-mic-big,
+  .btn-compare-big {
+    width: 100%;
+  }
+  .alpha-bottom-actions .btn-3d {
+    width: 100%;
+    justify-content: center;
+  }
+}

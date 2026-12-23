@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>拼音冒险岛 · 在日华人儿童专属拼音乐园 🏝️</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -36,6 +36,10 @@
         <div class="stat-chip star-chip" title="已获通关星数">
           <span class="chip-icon">⭐</span>
           <span class="chip-val" id="starCount">0</span>
+        </div>
+        <div class="stat-chip medal-chip" title="已获小播音员金章">
+          <span class="chip-icon">🥇</span>
+          <span class="chip-val" id="goldMedalCount">0</span>
         </div>
         <button class="lang-toggle-btn" id="jaToggleBtn" title="切换日语辅助说明">
           🇯🇵 日语辅助：开
@@ -93,12 +97,17 @@
 
     <div class="alpha-summary-card">
       <div class="alpha-summary-left">
-        <div class="alpha-summary-title">🏆 总攻破进度：<strong id="alphaDoneCount">0</strong> / 63</div>
+        <div class="alpha-summary-title">🏆 点亮拼音图鉴：<strong id="alphaDoneCount">0</strong> / 63</div>
         <div class="alpha-progress-bar">
           <div class="alpha-progress-fill" id="alphaProgressFill" style="width: 0%;"></div>
         </div>
+        <div class="medal-summary-row" id="alphaMedalSummary">
+          <span class="medal-pill bronze">🥉 听懂铜章 <strong id="bronzeCount">0</strong></span>
+          <span class="medal-pill silver">🥈 开口银章 <strong id="silverCount">0</strong></span>
+          <span class="medal-pill gold">🥇 播音金章 <strong id="goldCount">0</strong></span>
+        </div>
       </div>
-      <button class="btn-3d btn-orange" id="startNextAlphaBtn">🚀 立刻攻破下一个：a</button>
+      <button class="btn-3d btn-orange btn-kid-cta" id="startNextAlphaBtn">🚀 立刻来玩：a</button>
     </div>
 
     <div class="alpha-groups-wrap" id="alphaGroupsContainer"></div>
@@ -264,10 +273,10 @@
   </div>
 
   <!-- 脚本按顺序加载 -->
-  <script src="js/data.js?v=5"></script>
-  <script src="js/alphabet_data.js?v=5"></script>
-  <script src="js/audio_manifest.js?v=5"></script>
-  <script src="js/audio.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/alphabet_data.js?v=6"></script>
+  <script src="js/audio_manifest.js?v=6"></script>
+  <script src="js/audio.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

@@ -19,12 +19,65 @@
     dailyChestDate: '',
     showJa: true,
     lessonStars: {}, // { lessonId: 1..3 }
-    conqueredPinyin: [], // ['py_a', 'py_o', ...]
+    conqueredPinyin: [], // 兼容旧存档
+    pinyinMastery: {}, // { py_a: 1(🥉听懂铜章) | 2(🥈开口银章) | 3(🥇播音金章) }
     petXp: 0,
     ownedAccessories: ['hat_none', 'bg_meadow'],
     equippedHat: 'hat_none',
     equippedBg: 'bg_meadow'
   });
+
+  // 4-7岁心理学成长型具体表扬池（夸具体口型和努力策略，不空泛、无挫败）
+  const PRAISE_POOL = {
+    recorded: [
+      '哇！小魔镜看到你的声波跳得好高，声音亮晶晶的！✨',
+      '太勇敢啦！你大声把嘴张开读出来，快点绿按钮听听对比吧！🎧',
+      '声音好响亮呀！魔镜已经帮你把刚才那句珍藏好啦，快来比一比！🌟'
+    ],
+    compared: [
+      '小耳朵真灵！把老师和自己的声音连起来对比，这就是小播音员的秘密武器！👂',
+      '你认真对比了老师和自己的声音，发现哪里最像了吗？再磨一遍就更准啦！💫',
+      '一边听原声一边听自己，嘴巴一下子就记住这个口型啦！太会学了！🌈'
+    ],
+    bronze: [
+      '🥉 拿到「听懂铜章」！小耳朵已经稳稳记住这个声音啦！',
+      '🥉 听懂铜章点亮！现在对着小魔镜大声读一遍，就能冲 🥈 开口银章啦！'
+    ],
+    silver: [
+      '🥈 太棒啦！你敢开口还听了对比，荣获「开口银章」！再磨一遍就能拿 🥇 金章哦！',
+      '🥈 开口银章到手！你的发音越来越清晰啦，要不要再对着魔镜打磨一次冲金章？'
+    ],
+    gold: [
+      '🥇 哇塞！！越磨越标准，荣获闪亮「播音金章」！小宠物都为你鼓掌啦！🎉',
+      '🥇 金话筒小播音员诞生！你主动多练了一遍把口音磨得超纯正，太厉害了！👑'
+    ]
+  };
+
+  function pickPraise(kind) {
+    const arr = PRAISE_POOL[kind] || PRAISE_POOL.recorded;
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function getMasteryTier(id) {
+    const m = state.pinyinMastery || {};
+    if (m[id]) return m[id];
+    if ((state.conqueredPinyin || []).includes(id)) return 1;
+    return 0;
+  }
+
+  function getMedalCounts() {
+    const all = getAllAlphabetItems();
+    let bronze = 0;
+    let silver = 0;
+    let gold = 0;
+    all.forEach(it => {
+      const t = getMasteryTier(it.id);
+      if (t >= 1) bronze++;
+      if (t >= 2) silver++;
+      if (t >= 3) gold++;
+    });
+    return { bronze, silver, gold, total: all.length };
+  }
 
   let state = loadState();
   let currentLesson = null;
@@ -40,6 +93,15 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = { ...defaultState(), ...JSON.parse(raw) };
+      if (!parsed.pinyinMastery || typeof parsed.pinyinMastery !== 'object') {
+        parsed.pinyinMastery = {};
+      }
+      // 无损兼容旧版 conqueredPinyin，自动映射为至少 1 级铜章
+      (parsed.conqueredPinyin || []).forEach(id => {
+        if (!parsed.pinyinMastery[id] || parsed.pinyinMastery[id] < 1) {
+          parsed.pinyinMastery[id] = 1;
+        }
+      });
       const today = todayStr();
       if (parsed.lastActiveDate !== today) {
         const last = new Date(parsed.lastActiveDate + 'T00:00:00');
@@ -144,9 +206,14 @@
 
     const stage = getCurrentPetStage();
     document.getElementById('petLevelBadge').textContent = `Lv.${stage.level}`;
+    const counts = getMedalCounts();
     const alphaBadge = document.getElementById('alphabetProgressBadge');
     if (alphaBadge) {
-      alphaBadge.textContent = `${(state.conqueredPinyin || []).length}/${getAllAlphabetItems().length}`;
+      alphaBadge.textContent = `${counts.bronze}/${counts.total}`;
+    }
+    const goldHeader = document.getElementById('goldMedalCount');
+    if (goldHeader) {
+      goldHeader.textContent = counts.gold;
     }
 
     document.body.classList.toggle('hide-ja', !state.showJa);
@@ -253,9 +320,231 @@
   }
 
   function closeLessonModal() {
+    if (window.echoMirror) window.echoMirror.clearRecording();
     window.voiceEngine.stop();
     document.getElementById('lessonModal').classList.remove('open');
     currentLesson = null;
+  }
+
+  // ==========================================
+  // 通用组件：🪞 小回声魔镜（4-7岁大按钮录音 + 声波跳动 + 老师 vs 我 对比）
+  // ==========================================
+  function mountEchoMirrorWidget(container, {
+    getTargetText,
+    getTargetLabel,
+    onRecorded,
+    onCompared,
+    onFallbackDone
+  }) {
+    if (!container) return null;
+    if (window.echoMirror) window.echoMirror.clearRecording();
+
+    const waveWeights = [0.45, 0.72, 0.92, 1.0, 0.9, 0.7, 0.48];
+    let recordCount = 0;
+    let compareCount = 0;
+    let waveAnimTimer = null;
+
+    container.innerHTML = `
+      <div class="echo-mirror-card">
+        <div class="echo-mirror-head">
+          <div class="echo-mirror-title">🪞 小回声魔镜 <span class="ja-hint">｜まねっこエコーかがみ</span></div>
+          <span class="echo-target-tag" data-role="targetTag">跟读：${getTargetLabel()}</span>
+        </div>
+
+        <div class="mirror-stage" data-role="stage">
+          <div class="mirror-compare-lights">
+            <span class="compare-lamp" data-role="lampTeacher">👩‍🏫 老师标准音</span>
+            <span class="compare-lamp" data-role="lampChild">🌟 我的声音</span>
+          </div>
+          <div class="mirror-wave-bars" data-role="waveBars">
+            ${waveWeights.map(() => '<span class="mirror-wave-bar"></span>').join('')}
+          </div>
+          <div class="mirror-status-msg" data-role="statusMsg">点橘色大麦克风，大声读给小魔镜听吧！🎙️</div>
+        </div>
+
+        <div class="mirror-actions">
+          <button class="btn-mic-big" data-role="micBtn">🎙️ 点我录音读一遍</button>
+          <button class="btn-compare-big" data-role="compareBtn" disabled>🔁 老师 vs 我（听对比）</button>
+          <button class="btn-myvoice-mini" data-role="myBtn" disabled>🎧 只听我的</button>
+        </div>
+
+        <div data-role="praiseWrap"></div>
+      </div>
+    `;
+
+    const targetTag = container.querySelector('[data-role="targetTag"]');
+    const stageEl = container.querySelector('[data-role="stage"]');
+    const lampTeacher = container.querySelector('[data-role="lampTeacher"]');
+    const lampChild = container.querySelector('[data-role="lampChild"]');
+    const bars = Array.from(container.querySelectorAll('.mirror-wave-bar'));
+    const statusMsg = container.querySelector('[data-role="statusMsg"]');
+    const micBtn = container.querySelector('[data-role="micBtn"]');
+    const compareBtn = container.querySelector('[data-role="compareBtn"]');
+    const myBtn = container.querySelector('[data-role="myBtn"]');
+    const praiseWrap = container.querySelector('[data-role="praiseWrap"]');
+
+    function setWaveLevel(level) {
+      bars.forEach((bar, i) => {
+        const jitter = 0.8 + Math.random() * 0.4;
+        const h = Math.max(10, Math.min(44, Math.round(10 + level * 34 * waveWeights[i] * jitter)));
+        bar.style.height = `${h}px`;
+      });
+    }
+
+    function resetWave() {
+      if (waveAnimTimer) {
+        clearInterval(waveAnimTimer);
+        waveAnimTimer = null;
+      }
+      bars.forEach(bar => {
+        bar.style.height = '12px';
+      });
+    }
+
+    function startFakeWave() {
+      resetWave();
+      waveAnimTimer = setInterval(() => {
+        setWaveLevel(0.35 + Math.random() * 0.5);
+      }, 110);
+    }
+
+    function showPraise(text, icon = '🌈') {
+      praiseWrap.innerHTML = `
+        <div class="praise-bubble">
+          <span style="font-size:1.45rem;">${icon}</span>
+          <span>${text}</span>
+        </div>
+      `;
+    }
+
+    function clearLamps() {
+      lampTeacher.classList.remove('active-teacher');
+      lampChild.classList.remove('active-child');
+      stageEl.classList.remove('is-comparing');
+    }
+
+    micBtn.addEventListener('click', () => {
+      if (!window.echoMirror) return;
+      if (window.echoMirror.isRecording) {
+        window.echoMirror.stopRecording();
+        return;
+      }
+      clearLamps();
+      window.soundFX.recordStart();
+      window.echoMirror.startRecording({
+        maxMs: 3600,
+        onStart: () => {
+          stageEl.classList.add('is-recording');
+          micBtn.classList.add('recording');
+          micBtn.textContent = '⏹️ 正在听你读… 点我停';
+          compareBtn.classList.remove('highlight-pulse');
+          statusMsg.textContent = `🎙️ 大声读出「${getTargetLabel()}」，看彩虹条跳起来！`;
+        },
+        onLevel: (lv) => setWaveLevel(lv),
+        onTick: (remainSec) => {
+          micBtn.textContent = `⏹️ 正在听你读 (${remainSec.toFixed(1)}s)`;
+        },
+        onStop: (info) => {
+          stageEl.classList.remove('is-recording');
+          micBtn.classList.remove('recording');
+          resetWave();
+          window.soundFX.recordStop();
+          recordCount++;
+          micBtn.textContent = recordCount >= 1 ? '🎙️ 再磨一遍读更准' : '🎙️ 点我录音读一遍';
+          compareBtn.disabled = false;
+          myBtn.disabled = false;
+          compareBtn.classList.add('highlight-pulse');
+
+          if (!info.hasVoice) {
+            statusMsg.textContent = '声音有点轻轻的哦～ 点绿按钮听听看，或者凑近再大声读一遍！';
+          } else {
+            statusMsg.textContent = '✨ 录好啦！快点绿色大按钮，听听「老师 vs 我」有多像！';
+          }
+          showPraise(pickPraise('recorded'), '🎙️');
+          if (onRecorded) onRecorded({ recordCount, compareCount, info });
+        },
+        onError: (code) => {
+          stageEl.classList.remove('is-recording');
+          micBtn.classList.remove('recording');
+          resetWave();
+          micBtn.textContent = '🎙️ 点我录音读一遍';
+          const msg =
+            code === 'PERMISSION_DENIED'
+              ? '麦克风权限没打开哦～ 没关系！大声读给爸爸妈妈听，再点下面按钮也能领章！'
+              : '当前设备暂未连上麦克风～ 没关系！大声跟读两遍，一样可以点下面按钮领奖章！';
+          statusMsg.textContent = msg;
+          showPraise('勇敢大声读出来给爸爸妈妈当小评委，也是超棒的练口音方法！👏', '💛');
+          if (onFallbackDone) onFallbackDone(code);
+        }
+      });
+    });
+
+    compareBtn.addEventListener('click', () => {
+      if (!window.echoMirror || !window.echoMirror.hasRecording()) return;
+      compareBtn.classList.remove('highlight-pulse');
+      stageEl.classList.add('is-comparing');
+      window.echoMirror.playCompare(getTargetText(), false, {
+        onPhase: (phase) => {
+          if (phase === 'teacher') {
+            lampTeacher.classList.add('active-teacher');
+            lampChild.classList.remove('active-child');
+            statusMsg.textContent = `👩‍🏫 先听晓晓老师读「${getTargetLabel()}」…`;
+            startFakeWave();
+          } else if (phase === 'gap') {
+            lampTeacher.classList.remove('active-teacher');
+            resetWave();
+          } else if (phase === 'child') {
+            lampTeacher.classList.remove('active-teacher');
+            lampChild.classList.add('active-child');
+            statusMsg.textContent = '🌟 现在听你自己刚才读的声音！像不像呀？';
+            startFakeWave();
+          }
+        },
+        onDone: () => {
+          clearLamps();
+          resetWave();
+          compareCount++;
+          window.soundFX.correct();
+          statusMsg.textContent = '👏 对比听完啦！感觉哪里可以更像老师？再录一遍磨得更纯正！';
+          showPraise(pickPraise('compared'), '👂');
+          if (onCompared) onCompared({ recordCount, compareCount });
+        }
+      });
+    });
+
+    myBtn.addEventListener('click', () => {
+      if (!window.echoMirror || !window.echoMirror.hasRecording()) return;
+      clearLamps();
+      stageEl.classList.add('is-comparing');
+      lampChild.classList.add('active-child');
+      statusMsg.textContent = '🎧 正在播放你自己的声音…';
+      startFakeWave();
+      window.echoMirror.playMyVoice(() => {
+        clearLamps();
+        resetWave();
+        statusMsg.textContent = '✨ 这是你的专属声音！点绿色按钮可以和老师连着比一比哦！';
+      });
+    });
+
+    let lastTargetText = getTargetText();
+    return {
+      refreshTarget() {
+        const nextText = getTargetText();
+        targetTag.textContent = `跟读：${getTargetLabel()}`;
+        if (nextText !== lastTargetText) {
+          lastTargetText = nextText;
+          if (window.echoMirror) window.echoMirror.clearRecording();
+          clearLamps();
+          resetWave();
+          compareBtn.disabled = true;
+          compareBtn.classList.remove('highlight-pulse');
+          myBtn.disabled = true;
+          micBtn.textContent = '🎙️ 点我录音读一遍';
+          statusMsg.textContent = `✨ 已切换跟读「${getTargetLabel()}」，点橘色大麦克风录一遍吧！`;
+        }
+      },
+      showPraise
+    };
   }
 
   function updateStepper() {
@@ -461,11 +750,11 @@
             <button class="btn-3d btn-purple" id="blendWordSlowBtn">🐢 慢读</button>
           </div>
 
+          <div id="lessonMirrorSlot" style="text-align:left;"></div>
+
           <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-            <button class="btn-3d btn-orange" id="micPracticeBtn">🎙️ 用麦克风读一遍</button>
-            <button class="btn-3d btn-green" id="completeLessonBtn">⭐ 我大声读出来啦！领取通关奖励</button>
+            <button class="btn-3d btn-green btn-kid-cta" id="completeLessonBtn">⭐ 我大声对比读出来啦！领通关奖励</button>
           </div>
-          <div id="micStatusText" style="margin-top:10px; font-weight:800; font-size:0.9rem; color:#0F766E;"></div>
         </div>
 
         <div id="lessonRewardArea"></div>
@@ -475,25 +764,9 @@
       document.getElementById('blendWordPlayBtn').addEventListener('click', () => window.voiceEngine.speak(b.word, false));
       document.getElementById('blendWordSlowBtn').addEventListener('click', () => window.voiceEngine.speak(b.word, true));
 
-      const micBtn = document.getElementById('micPracticeBtn');
-      const micStatus = document.getElementById('micStatusText');
-      micBtn.addEventListener('click', () => {
-        window.voiceEngine.listen(
-          (texts) => {
-            micStatus.textContent = `🎤 听到你读了：「${texts[0]}」—— 勇敢开口太棒啦！`;
-            window.soundFX.correct();
-          },
-          (err) => {
-            micStatus.textContent =
-              err === 'NOT_SUPPORTED'
-                ? '当前浏览器不支持麦克风识别，直接大声读出来点绿色按钮打卡就可以哦！'
-                : '没听清麦克风声音，没关系，大声读给爸爸妈妈听然后点绿色按钮通关！';
-          },
-          () => {
-            micStatus.textContent = `🎙️ 正在聆听… 请大声读出「${b.word} (${b.wordPinyin})」！`;
-          },
-          () => {}
-        );
+      mountEchoMirrorWidget(document.getElementById('lessonMirrorSlot'), {
+        getTargetText: () => b.word,
+        getTargetLabel: () => `${b.wordPinyin} (${b.word})`
       });
 
       document.getElementById('completeLessonBtn').addEventListener('click', () => {
@@ -544,31 +817,51 @@
 
   function getNextUnconqueredItem() {
     const all = getAllAlphabetItems();
-    const done = new Set(state.conqueredPinyin || []);
-    return all.find(it => !done.has(it.id)) || all[0];
+    return (
+      all.find(it => getMasteryTier(it.id) === 0) ||
+      all.find(it => getMasteryTier(it.id) < 3) ||
+      all[0]
+    );
   }
 
   function renderAlphabet() {
     const container = document.getElementById('alphaGroupsContainer');
     if (!container) return;
     const all = getAllAlphabetItems();
-    const doneSet = new Set(state.conqueredPinyin || []);
+    const counts = getMedalCounts();
     const nextItem = getNextUnconqueredItem();
 
-    document.getElementById('alphaDoneCount').textContent = doneSet.size;
-    const pct = Math.round((doneSet.size / Math.max(1, all.length)) * 100);
+    document.getElementById('alphaDoneCount').textContent = counts.bronze;
+    const pct = Math.round((counts.bronze / Math.max(1, all.length)) * 100);
     document.getElementById('alphaProgressFill').style.width = `${pct}%`;
 
+    const bEl = document.getElementById('bronzeCount');
+    const sEl = document.getElementById('silverCount');
+    const gEl = document.getElementById('goldCount');
+    if (bEl) bEl.textContent = counts.bronze;
+    if (sEl) sEl.textContent = counts.silver;
+    if (gEl) gEl.textContent = counts.gold;
+
     const nextBtn = document.getElementById('startNextAlphaBtn');
-    if (doneSet.size >= all.length) {
-      nextBtn.textContent = '👑 63个拼音已全部攻破！随机复习';
+    if (counts.gold >= all.length) {
+      nextBtn.textContent = '👑 63个全金章小播音员！随机复习';
+    } else if (counts.bronze >= all.length) {
+      nextBtn.textContent = `🥇 继续打磨拿金章：${nextItem.symbol}`;
     } else {
-      nextBtn.textContent = `🚀 立刻攻破下一个：${nextItem.symbol}`;
+      nextBtn.textContent = `🚀 立刻来玩：${nextItem.symbol}`;
     }
+
+    const tierMeta = {
+      0: { badge: '', status: '点我来学' },
+      1: { badge: '🥉', status: '🥉 听懂铜章' },
+      2: { badge: '🥈', status: '🥈 开口银章' },
+      3: { badge: '🥇', status: '🥇 播音金章' }
+    };
 
     container.innerHTML = '';
     (window.PINYIN_ALPHABET || []).forEach(group => {
-      const gDone = group.items.filter(it => doneSet.has(it.id)).length;
+      const gDone = group.items.filter(it => getMasteryTier(it.id) >= 1).length;
+      const gGold = group.items.filter(it => getMasteryTier(it.id) >= 3).length;
       const card = document.createElement('div');
       card.className = 'alpha-group-card';
       card.style.borderTop = `5px solid ${group.color}`;
@@ -579,22 +872,24 @@
             <p style="font-size:0.86rem; color:#4B5563; margin-top:3px;">${group.desc}</p>
             <p class="ja-hint">${group.descJa}</p>
           </div>
-          <div class="island-progress-pill" style="color:${group.color};">已攻破 ${gDone} / ${group.items.length}</div>
+          <div class="island-progress-pill" style="color:${group.color};">点亮 ${gDone}/${group.items.length} · 🥇${gGold}</div>
         </div>
         <div class="alpha-grid"></div>
       `;
 
       const grid = card.querySelector('.alpha-grid');
       group.items.forEach(item => {
-        const isDone = doneSet.has(item.id);
-        const isNext = !isDone && nextItem && nextItem.id === item.id;
+        const tier = getMasteryTier(item.id);
+        const isNext = nextItem && nextItem.id === item.id && tier < 3;
+        const meta = tierMeta[tier] || tierMeta[0];
         const tile = document.createElement('div');
-        tile.className = `alpha-tile ${isDone ? 'conquered' : ''} ${isNext ? 'next-target' : ''}`;
+        tile.className = `alpha-tile ${tier > 0 ? `tier-${tier}` : ''} ${isNext && tier === 0 ? 'next-target' : ''}`;
         tile.innerHTML = `
+          ${meta.badge ? `<span class="alpha-medal-badge" title="${meta.status}">${meta.badge}</span>` : ''}
           ${item.jpHard ? '<span class="alpha-hard-dot" title="日语环境重点难点">🔥</span>' : ''}
           <div class="alpha-symbol">${item.symbol}</div>
           <div class="alpha-emoji">${item.emoji}</div>
-          <div class="alpha-status">${isDone ? '✅ 已攻破' : isNext ? '👉 下一个' : '点击学习'}</div>
+          <div class="alpha-status">${tier === 0 && isNext ? '👉 下一个' : meta.status}</div>
         `;
         tile.addEventListener('click', () => {
           window.soundFX.click();
@@ -609,15 +904,20 @@
 
   function openAlphabetModal(item) {
     const modal = document.getElementById('alphabetModal');
-    document.getElementById('alphaModalGroupTitle').textContent = `${item.groupTitle} · 逐个攻破`;
+    document.getElementById('alphaModalGroupTitle').textContent = `${item.groupTitle} · 魔镜磨口音`;
     const body = document.getElementById('alphaModalBody');
-    const doneSet = new Set(state.conqueredPinyin || []);
-    const alreadyDone = doneSet.has(item.id);
+
+    // 当前魔镜示范音（默认是字母本身，点四声或示范词时自动切换跟着练！）
+    let activeTargetText = item.readText;
+    let activeTargetLabel = item.symbol;
+    let sessionRecords = 0;
+    let sessionCompares = 0;
+    let fallbackAllowed = false;
 
     const toneSection = item.tones
       ? `
-        <div style="margin-top:14px;">
-          <h4 style="font-size:0.95rem; margin-bottom:6px;">🎢 四声点读台（真人播音级标准普通话，1/2/3/4 声清晰饱满！）</h4>
+        <div style="margin-top:12px;">
+          <h4 style="font-size:0.94rem; margin-bottom:4px;">🎢 点听四声（点哪一个，小魔镜就陪你练哪一个！）</h4>
           <div class="tone-pad-grid">
             ${item.tones
               .map(
@@ -633,88 +933,254 @@
         </div>
       `
       : `
-        <div style="margin-top:14px; background:#F0F9FF; border:2px solid #BAE6FD; border-radius:14px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div style="margin-top:12px; background:#F0F9FF; border:2px solid #BAE6FD; border-radius:14px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
           <div>
             <div style="font-size:0.84rem; font-weight:800; color:#0369A1;">🧩 拼读示范</div>
             <div style="font-size:1.1rem; font-weight:900; color:#0F172A;">${item.sampleBlend}</div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-3d btn-sky" id="alphaSamplePlayBtn" style="padding:8px 12px; font-size:0.85rem;">🔊 听示范词</button>
-            <button class="btn-3d btn-purple" id="alphaSampleSlowBtn" style="padding:8px 12px; font-size:0.85rem;">🐢 慢读</button>
+            <button class="btn-3d btn-sky" id="alphaSamplePlayBtn" style="padding:9px 14px; font-size:0.88rem;">🔊 听示范词</button>
+            <button class="btn-3d btn-purple" id="alphaSampleSlowBtn" style="padding:9px 14px; font-size:0.88rem;">🐢 慢读</button>
           </div>
         </div>
       `;
 
     body.innerHTML = `
+      <div class="medal-ladder" id="alphaMedalLadder"></div>
+
       <div class="modal-hero-row">
         <div style="display:flex; align-items:center; gap:14px;">
-          <div style="font-size:2.8rem;">${item.emoji}</div>
+          <div style="font-size:2.9rem;">${item.emoji}</div>
           <div>
-            <div class="modal-big-pinyin">${item.symbol} ${item.jpHard ? '<span style="font-size:0.85rem; background:#FEE2E2; color:#B91C1C; padding:3px 8px; border-radius:999px; vertical-align:middle;">🔥 日华重点</span>' : ''}</div>
+            <div class="modal-big-pinyin">${item.symbol} ${item.jpHard ? '<span style="font-size:0.82rem; background:#FEE2E2; color:#B91C1C; padding:3px 8px; border-radius:999px; vertical-align:middle;">🔥 日华重点</span>' : ''}</div>
             <div style="font-weight:800; color:#4B5563;">${item.mnemonic} <span class="ja-hint">｜${item.mnemonicJa}</span></div>
           </div>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-3d btn-sky" id="alphaPlayBtn">🔊 标准读音</button>
-          <button class="btn-3d btn-purple" id="alphaSlowBtn">🐢 慢速听清</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-3d btn-sky" id="alphaPlayBtn" style="padding:12px 18px; font-size:0.98rem;">🔊 听老师</button>
+          <button class="btn-3d btn-purple" id="alphaSlowBtn" style="padding:12px 16px; font-size:0.96rem;">🐢 慢点听</button>
         </div>
       </div>
 
-      <div style="background:#F8FAFC; border:2px solid #E2E8F0; border-radius:14px; padding:12px 14px; font-weight:700; color:#334155; font-size:0.92rem;">
-        💡 发音要点：${item.tip}
+      <div style="background:#F8FAFC; border:2px solid #E2E8F0; border-radius:14px; padding:10px 14px; font-weight:800; color:#334155; font-size:0.92rem;">
+        👄 小口诀：${item.tip}
       </div>
 
       ${toneSection}
 
-      <div style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <button class="btn-3d btn-green" id="conquerAlphaBtn">
-          ${alreadyDone ? '✅ 已攻破！再复习打卡 (+3💎)' : '💥 我学会啦！攻破这个拼音 (+8💎 +10XP)'}
-        </button>
-        <button class="btn-3d btn-orange" id="goNextAlphaModalBtn">➡️ 攻破下一个拼音</button>
+      <div id="alphaMirrorSlot"></div>
+
+      <div class="alpha-bottom-actions">
+        <button class="btn-3d btn-green btn-upgrade-medal" id="conquerAlphaBtn"></button>
+        <button class="btn-3d btn-orange btn-upgrade-medal" id="goNextAlphaModalBtn">➡️ 下一个拼音</button>
       </div>
     `;
 
+    const ladderEl = document.getElementById('alphaMedalLadder');
+    const claimBtn = document.getElementById('conquerAlphaBtn');
+
+    function renderMedalLadderAndAction() {
+      const curTier = getMasteryTier(item.id);
+      ladderEl.innerHTML = `
+        <div class="medal-step step-bronze ${curTier >= 1 ? 'earned' : 'current-goal'}">
+          <span class="medal-step-icon">🥉</span>
+          <span>1. 听懂铜章</span>
+        </div>
+        <div class="medal-step step-silver ${curTier >= 2 ? 'earned' : curTier === 1 ? 'current-goal' : ''}">
+          <span class="medal-step-icon">🥈</span>
+          <span>2. 开口银章</span>
+        </div>
+        <div class="medal-step step-gold ${curTier >= 3 ? 'earned' : curTier === 2 ? 'current-goal' : ''}">
+          <span class="medal-step-icon">🥇</span>
+          <span>3. 播音金章</span>
+        </div>
+      `;
+
+      claimBtn.disabled = false;
+      claimBtn.className = 'btn-3d btn-upgrade-medal';
+
+      if (curTier === 0) {
+        if (sessionCompares >= 1 || fallbackAllowed) {
+          claimBtn.classList.add('btn-sky');
+          claimBtn.textContent = '🥈 听完对比啦！直升开口银章 (+12💎)';
+        } else {
+          claimBtn.classList.add('btn-green');
+          claimBtn.textContent = '🥉 我听懂啦！领听懂铜章 (+6💎)';
+        }
+      } else if (curTier === 1) {
+        if (sessionCompares >= 1 || fallbackAllowed) {
+          claimBtn.classList.add('btn-sky');
+          claimBtn.textContent = '🥈 听完对比啦！升开口银章 (+10💎)';
+        } else {
+          claimBtn.classList.add('btn-ghost');
+          claimBtn.textContent = '👆 先用魔镜录音+听对比，就能拿 🥈 银章！';
+        }
+      } else if (curTier === 2) {
+        if (sessionRecords >= 2 || sessionCompares >= 2 || fallbackAllowed || (sessionRecords >= 1 && sessionCompares >= 1)) {
+          claimBtn.classList.add('btn-gold');
+          claimBtn.textContent = '🥇 越磨越准啦！领播音金章 (+15💎)';
+        } else {
+          claimBtn.classList.add('btn-ghost');
+          claimBtn.textContent = '🎙️ 再对着魔镜打磨一遍，立刻升 🥇 金章！';
+        }
+      } else {
+        claimBtn.classList.add('btn-gold');
+        claimBtn.textContent = '🥇 已是金章播音员！复习打卡 (+3💎)';
+      }
+    }
+
+    const mirrorWidget = mountEchoMirrorWidget(document.getElementById('alphaMirrorSlot'), {
+      getTargetText: () => activeTargetText,
+      getTargetLabel: () => activeTargetLabel,
+      onRecorded: ({ recordCount, compareCount }) => {
+        sessionRecords = recordCount;
+        sessionCompares = compareCount;
+        renderMedalLadderAndAction();
+      },
+      onCompared: ({ recordCount, compareCount }) => {
+        sessionRecords = recordCount;
+        sessionCompares = compareCount;
+        renderMedalLadderAndAction();
+      },
+      onFallbackDone: () => {
+        fallbackAllowed = true;
+        renderMedalLadderAndAction();
+      }
+    });
+
+    renderMedalLadderAndAction();
     modal.classList.add('open');
     setTimeout(() => window.voiceEngine.speak(item.readText, false), 180);
 
-    document.getElementById('alphaPlayBtn').addEventListener('click', () => window.voiceEngine.speak(item.readText, false));
-    document.getElementById('alphaSlowBtn').addEventListener('click', () => window.voiceEngine.speak(item.readText, true));
+    document.getElementById('alphaPlayBtn').addEventListener('click', () => {
+      activeTargetText = item.readText;
+      activeTargetLabel = item.symbol;
+      body.querySelectorAll('.tone-pad-btn').forEach(b => b.classList.remove('active-tone'));
+      if (mirrorWidget) mirrorWidget.refreshTarget();
+      window.voiceEngine.speak(item.readText, false);
+    });
+    document.getElementById('alphaSlowBtn').addEventListener('click', () => {
+      window.voiceEngine.speak(activeTargetText, true);
+    });
 
     if (item.tones) {
       body.querySelectorAll('.tone-pad-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const idx = Number(btn.dataset.toneIdx);
-          window.voiceEngine.speak(item.tones[idx].text, false);
+          const toneObj = item.tones[idx];
+          activeTargetText = toneObj.text;
+          activeTargetLabel = `${toneObj.label} (${toneObj.text})`;
+          body.querySelectorAll('.tone-pad-btn').forEach(b => b.classList.remove('active-tone'));
+          btn.classList.add('active-tone');
+          if (mirrorWidget) mirrorWidget.refreshTarget();
+          window.voiceEngine.speak(toneObj.text, false);
         });
       });
     } else {
       const sp = document.getElementById('alphaSamplePlayBtn');
       const ss = document.getElementById('alphaSampleSlowBtn');
-      if (sp) sp.addEventListener('click', () => window.voiceEngine.speak(item.sampleWord, false));
+      if (sp) {
+        sp.addEventListener('click', () => {
+          activeTargetText = item.sampleWord;
+          activeTargetLabel = item.sampleWord;
+          if (mirrorWidget) mirrorWidget.refreshTarget();
+          window.voiceEngine.speak(item.sampleWord, false);
+        });
+      }
       if (ss) ss.addEventListener('click', () => window.voiceEngine.speak(item.sampleWord, true));
     }
 
-    document.getElementById('conquerAlphaBtn').addEventListener('click', () => {
+    claimBtn.addEventListener('click', () => {
+      if (!state.pinyinMastery) state.pinyinMastery = {};
       if (!state.conqueredPinyin) state.conqueredPinyin = [];
-      const isNew = !state.conqueredPinyin.includes(item.id);
-      if (isNew) {
-        state.conqueredPinyin.push(item.id);
-        state.gems += 8;
-        state.petXp += 10;
-        window.soundFX.fanfare();
-        fireConfetti();
+      const curTier = getMasteryTier(item.id);
+      let newTier = curTier;
+      let gemAdd = 0;
+      let xpAdd = 0;
+      let praiseKind = 'bronze';
+      let celebrate = false;
+
+      if (curTier === 0) {
+        if (sessionCompares >= 1 || fallbackAllowed) {
+          newTier = 2;
+          gemAdd = 12;
+          xpAdd = 16;
+          praiseKind = 'silver';
+          celebrate = true;
+        } else {
+          newTier = 1;
+          gemAdd = 6;
+          xpAdd = 8;
+          praiseKind = 'bronze';
+        }
+      } else if (curTier === 1) {
+        if (sessionCompares >= 1 || fallbackAllowed) {
+          newTier = 2;
+          gemAdd = 10;
+          xpAdd = 14;
+          praiseKind = 'silver';
+          celebrate = true;
+        } else {
+          // 温柔引导去点魔镜，不报错
+          window.soundFX.click();
+          if (mirrorWidget) {
+            mirrorWidget.showPraise('先点上面的橘色大麦克风录一遍，再点绿色对比按钮，马上就能抱走 🥈 银章啦！', '🎙️');
+          }
+          return;
+        }
+      } else if (curTier === 2) {
+        if (sessionRecords >= 2 || sessionCompares >= 2 || fallbackAllowed || (sessionRecords >= 1 && sessionCompares >= 1)) {
+          newTier = 3;
+          gemAdd = 15;
+          xpAdd = 20;
+          praiseKind = 'gold';
+          celebrate = true;
+        } else {
+          window.soundFX.click();
+          if (mirrorWidget) {
+            mirrorWidget.showPraise('再点一次橘色麦克风磨一遍口音并听对比，闪亮 🥇 播音金章就是你的！', '✨');
+          }
+          return;
+        }
       } else {
-        state.gems += 3;
-        state.petXp += 4;
-        window.soundFX.correct();
+        gemAdd = 3;
+        xpAdd = 5;
+        praiseKind = 'gold';
       }
+
+      if (newTier > curTier) {
+        state.pinyinMastery[item.id] = newTier;
+        if (!state.conqueredPinyin.includes(item.id)) {
+          state.conqueredPinyin.push(item.id);
+        }
+      }
+      state.gems += gemAdd;
+      state.petXp += xpAdd;
       recordDailyProgress(1);
       saveState();
+
+      window.soundFX.medal(newTier);
+      if (celebrate) fireConfetti();
       renderHeaderAndDaily();
       renderAlphabet();
       renderPet();
-      document.getElementById('conquerAlphaBtn').textContent = '🎉 已成功攻破！点右边继续下一个 →';
-      document.getElementById('conquerAlphaBtn').disabled = true;
+
+      // 升级到银章后把本次 sessionRecords 重置为 0，引导再录一次冲金章（不刷同一条录音）
+      if (curTier < 2 && newTier === 2) {
+        sessionRecords = 0;
+        sessionCompares = 0;
+        fallbackAllowed = false;
+      }
+
+      renderMedalLadderAndAction();
+      if (mirrorWidget) {
+        const icon = newTier === 3 ? '🥇' : newTier === 2 ? '🥈' : '🥉';
+        mirrorWidget.showPraise(`${pickPraise(praiseKind)}（+${gemAdd}💎 +${xpAdd}XP）`, icon);
+      }
+      if (curTier === 3) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = '👑 金章复习打卡成功！点右边学下一个 →';
+      }
     });
 
     document.getElementById('goNextAlphaModalBtn').addEventListener('click', () => {
@@ -727,6 +1193,7 @@
   }
 
   function closeAlphabetModal() {
+    if (window.echoMirror) window.echoMirror.clearRecording();
     window.voiceEngine.stop();
     document.getElementById('alphabetModal').classList.remove('open');
   }
