@@ -617,7 +617,7 @@
     const toneSection = item.tones
       ? `
         <div style="margin-top:14px;">
-          <h4 style="font-size:0.95rem; margin-bottom:6px;">🎢 四声点读台（3声、4声已特别放慢0.25秒，清晰好听！）</h4>
+          <h4 style="font-size:0.95rem; margin-bottom:6px;">🎢 四声点读台（真人播音级标准普通话，1/2/3/4 声清晰饱满！）</h4>
           <div class="tone-pad-grid">
             ${item.tones
               .map(
