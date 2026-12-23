@@ -935,5 +935,49 @@ window.AUDIO_MANIFEST = {
   "硬": {
     "normal": "assets/audio/p_234.mp3",
     "slow": "assets/audio/p_234_slow.mp3"
+  },
+  "demo_a_tones": {
+    "normal": "assets/audio/demo_a_tones.mp3",
+    "slow": "assets/audio/demo_a_tones_slow.mp3"
+  },
+  "demo_bp": {
+    "normal": "assets/audio/demo_bp.mp3",
+    "slow": "assets/audio/demo_bp_slow.mp3"
+  },
+  "demo_dt": {
+    "normal": "assets/audio/demo_dt.mp3",
+    "slow": "assets/audio/demo_dt_slow.mp3"
+  },
+  "demo_gk": {
+    "normal": "assets/audio/demo_gk.mp3",
+    "slow": "assets/audio/demo_gk_slow.mp3"
+  },
+  "demo_fh": {
+    "normal": "assets/audio/demo_fh.mp3",
+    "slow": "assets/audio/demo_fh_slow.mp3"
+  },
+  "demo_jqx_v": {
+    "normal": "assets/audio/demo_jqx_v.mp3",
+    "slow": "assets/audio/demo_jqx_v_slow.mp3"
+  },
+  "demo_an_ang": {
+    "normal": "assets/audio/demo_an_ang.mp3",
+    "slow": "assets/audio/demo_an_ang_slow.mp3"
+  },
+  "demo_in_ing": {
+    "normal": "assets/audio/demo_in_ing.mp3",
+    "slow": "assets/audio/demo_in_ing_slow.mp3"
+  },
+  "demo_s_sh": {
+    "normal": "assets/audio/demo_s_sh.mp3",
+    "slow": "assets/audio/demo_s_sh_slow.mp3"
+  },
+  "demo_zh_ch": {
+    "normal": "assets/audio/demo_zh_ch.mp3",
+    "slow": "assets/audio/demo_zh_ch_slow.mp3"
+  },
+  "demo_qch_xsh": {
+    "normal": "assets/audio/demo_qch_xsh.mp3",
+    "slow": "assets/audio/demo_qch_xsh_slow.mp3"
   }
 };
