@@ -63,11 +63,11 @@
   <!-- 主导航 Tab -->
   <nav class="main-nav">
     <div class="nav-inner">
-      <button class="nav-btn active" data-tab="tabMap">
-        <span>🗺️</span> 难点闯关
-      </button>
-      <button class="nav-btn" data-tab="tabAlphabet">
+      <button class="nav-btn active" data-tab="tabAlphabet">
         <span>🔤</span> 顺序学拼音 <span class="nav-pill" id="alphabetProgressBadge">0/63</span>
+      </button>
+      <button class="nav-btn" data-tab="tabMap">
+        <span>🗺️</span> 难点闯关
       </button>
       <button class="nav-btn" data-tab="tabLab">
         <span>⚡</span> 易混PK台
@@ -82,21 +82,9 @@
   </nav>
 
   <!-- ========================================
-       TAB 1: 闯关冒险地图 (6 大日华难点岛)
+       TAB 1: 顺序学拼音 (63个声母/韵母/整体认读逐个攻破)
   ========================================= -->
-  <main class="tab-panel active" id="tabMap">
-    <div class="section-intro">
-      <h2>🗺️ 6 大拼音难点冒险岛</h2>
-      <p>专为日语环境成长的华人孩子设计：<strong>先练口型与送气，再练前后鼻音，最后攻克卷舌音</strong>，一步步轻松拿满分！</p>
-      <p class="ja-hint">日本語環境で育つお子さま専用ルート：無理なく「口の形→息→鼻音→そり舌」の順でマスター！</p>
-    </div>
-    <div class="islands-container" id="islandsContainer"></div>
-  </main>
-
-  <!-- ========================================
-       TAB 1.5: 顺序学拼音 (63个声母/韵母/整体认读逐个攻破)
-  ========================================= -->
-  <section class="tab-panel" id="tabAlphabet">
+  <main class="tab-panel active" id="tabAlphabet">
     <div class="section-intro">
       <h2>🔤 顺序学拼音 · 63关逐个攻破</h2>
       <p>按小学标准顺序（<strong>单韵母 → 声母 → 复韵母 → 鼻韵母 → 整体认读</strong>）挨个学习、逐个点亮！标有 <strong>🔥 日华重点</strong> 的字母记得多听两遍哦！</p>
@@ -114,6 +102,18 @@
     </div>
 
     <div class="alpha-groups-wrap" id="alphaGroupsContainer"></div>
+  </main>
+
+  <!-- ========================================
+       TAB 2: 闯关冒险地图 (6 大日华难点岛)
+  ========================================= -->
+  <section class="tab-panel" id="tabMap">
+    <div class="section-intro">
+      <h2>🗺️ 6 大拼音难点冒险岛</h2>
+      <p>专为日语环境成长的华人孩子设计：<strong>先练口型与送气，再练前后鼻音，最后攻克卷舌音</strong>，一步步轻松拿满分！</p>
+      <p class="ja-hint">日本語環境で育つお子さま専用ルート：無理なく「口の形→息→鼻音→そり舌」の順でマスター！</p>
+    </div>
+    <div class="islands-container" id="islandsContainer"></div>
   </section>
 
   <!-- ========================================
