@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼音冒险岛 · 在日华人儿童专属拼音乐园 🏝️</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- 顶部状态栏 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo" title="点我听欢迎语音！">🏝️</div>
+        <div class="brand-text">
+          <h1>拼音冒险岛</h1>
+          <p>在日华人宝贝的拼音闯关乐园 <span class="ja-hint">｜在日チャイニーズっ子のピンイン島</span></p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-chip streak-chip" title="每日连续打卡天数">
+          <span class="chip-icon">🔥</span>
+          <span class="chip-val" id="streakCount">1</span>
+          <span class="chip-unit">天</span>
+        </div>
+        <div class="stat-chip gem-chip" title="闯关宝石（可喂宠物和买装扮）">
+          <span class="chip-icon">💎</span>
+          <span class="chip-val" id="gemCount">30</span>
+        </div>
+        <div class="stat-chip star-chip" title="已获通关星数">
+          <span class="chip-icon">⭐</span>
+          <span class="chip-val" id="starCount">0</span>
+        </div>
+        <button class="lang-toggle-btn" id="jaToggleBtn" title="切换日语辅助说明">
+          🇯🇵 日语辅助：开
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 每日任务与欢迎条 -->
+  <div class="daily-banner-wrap">
+    <div class="daily-banner">
+      <div class="daily-left">
+        <span class="daily-badge" id="dailyStreakBadge">🔥 今日打卡任务</span>
+        <span class="daily-text" id="dailyGoalText">完成 1 个关卡或 3 题易混辨音，即可点亮今日小火苗并领取 <strong>+15💎</strong> 宝箱！</span>
+      </div>
+      <div class="daily-right">
+        <div class="daily-progress-bar">
+          <div class="daily-progress-fill" id="dailyProgressFill" style="width: 0%;"></div>
+        </div>
+        <button class="btn-claim-chest" id="claimDailyChestBtn" disabled>🎁 领宝箱</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主导航 Tab -->
+  <nav class="main-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="tabMap">
+        <span>🗺️</span> 闯关地图
+      </button>
+      <button class="nav-btn" data-tab="tabLab">
+        <span>⚡</span> 易混PK台
+      </button>
+      <button class="nav-btn" data-tab="tabPet">
+        <span>🐉</span> 萌宠小屋 <span class="nav-pill" id="petLevelBadge">Lv.1</span>
+      </button>
+      <button class="nav-btn" data-tab="tabGuide">
+        <span>🧭</span> 学习顺序
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================
+       TAB 1: 闯关冒险地图 (6 大日华难点岛)
+  ========================================= -->
+  <main class="tab-panel active" id="tabMap">
+    <div class="section-intro">
+      <h2>🗺️ 6 大拼音难点冒险岛</h2>
+      <p>专为日语环境成长的华人孩子设计：<strong>先练口型与送气，再练前后鼻音，最后攻克卷舌音</strong>，一步步轻松拿满分！</p>
+      <p class="ja-hint">日本語環境で育つお子さま専用ルート：無理なく「口の形→息→鼻音→そり舌」の順でマスター！</p>
+    </div>
+    <div class="islands-container" id="islandsContainer"></div>
+  </main>
+
+  <!-- ========================================
+       TAB 2: 易混拼音 PK 实验室 + 盲听挑战
+  ========================================= -->
+  <section class="tab-panel" id="tabLab">
+    <div class="section-intro">
+      <h2>⚡ 易混拼音 PK 实验室</h2>
+      <p>把日语耳朵最容易听混的 10 组“死对头”拼音单独拎出来：左右对比听一听，再点「盲听抽考」赚宝石！</p>
+      <p class="ja-hint">聞き分けにくい10ペアを徹底比較！ブラインドクイズで宝石をゲットしよう！</p>
+    </div>
+
+    <!-- 盲听闪电抽考卡片 -->
+    <div class="blind-test-card" id="blindTestCard">
+      <div class="blind-header">
+        <div>
+          <h3>🎧 闪电盲听抽考 <span class="combo-badge" id="labComboBadge">连击 x0</span></h3>
+          <p class="ja-hint">音を聞いて正しいピンインを選ぼう！（正解で +5💎）</p>
+        </div>
+        <button class="btn-3d btn-sky" id="labPlayAudioBtn">🔊 播放考题音频</button>
+      </div>
+      <div class="blind-options" id="labOptionsContainer"></div>
+      <div class="blind-feedback" id="labFeedback">点击「播放考题音频」，听晓晓老师读出的是哪一个拼音！</div>
+    </div>
+
+    <!-- 10 组左右对比卡片网格 -->
+    <div class="contrast-grid" id="contrastGrid"></div>
+  </section>
+
+  <!-- ========================================
+       TAB 3: 萌宠养成与换装小屋
+  ========================================= -->
+  <section class="tab-panel" id="tabPet">
+    <div class="pet-layout">
+      <!-- 左侧：宠物展示舞台 -->
+      <div class="pet-stage-card">
+        <div class="pet-stage pet-bg-meadow" id="petStageBg">
+          <div class="pet-hat-overlay" id="petHatDisplay"></div>
+          <div class="pet-avatar" id="petAvatarEmoji">🥚</div>
+          <div class="pet-speech-bubble" id="petSpeechBubble">咕噜咕噜…快去闯关赚宝石孵出我吧！</div>
+        </div>
+
+        <div class="pet-info-box">
+          <div class="pet-title-row">
+            <h3 id="petStageName">神秘拼音蛋</h3>
+            <span class="pet-lv-tag" id="petStageLevel">Lv.1</span>
+          </div>
+          <p class="ja-hint" id="petStageNameJa">ふしぎなタマゴ</p>
+          <p class="pet-desc" id="petStageDesc"></p>
+
+          <div class="xp-bar-wrap">
+            <div class="xp-label">
+              <span>成长经验值 (XP)</span>
+              <span id="petXpText">0 / 60 XP</span>
+            </div>
+            <div class="xp-bar">
+              <div class="xp-fill" id="petXpFill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：喂食商店 & 换装衣橱 -->
+      <div class="pet-shop-col">
+        <div class="shop-card">
+          <h3>🍓 零食喂养（赚经验升级进化）</h3>
+          <p class="shop-sub">当前宝石：<strong id="shopGemCount">30</strong> 💎 <span class="ja-hint">｜おやつをあげて進化させよう！</span></p>
+          <div class="food-grid" id="petFoodGrid"></div>
+        </div>
+
+        <div class="shop-card">
+          <h3>🎩 装扮衣橱（自由换装）</h3>
+          <p class="shop-sub">解锁后可随时免费切换帽子和背景 <span class="ja-hint">｜ぼうし＆背景を着せ替えよう！</span></p>
+          <div class="accessory-grid" id="petAccessoryGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================
+       TAB 4: 科学学习顺序（给家长的指南）
+  ========================================= -->
+  <section class="tab-panel" id="tabGuide">
+    <div class="guide-card">
+      <h2>🧭 为什么按这个顺序学？（给在日华人家长）</h2>
+      <p class="guide-lead">在日语环境长大的孩子，口腔习惯受 50 音图影响很深。如果一上来就死磕卷舌音 <code>zh/ch/sh/r</code>，很容易因为发不出来而厌学。我们按照语音学“由易到难、先建口型再练气流”的顺序拆成 6 步：</p>
+
+      <ol class="guide-steps">
+        <li>
+          <strong>第一步：单韵母与四声（e / ü / 四声）</strong>
+          <p>先建立汉语“全音节高低升降”的意识，并用“先发扁口 i → 嘴唇撮圆变 ü”的方法一次攻克撮口呼。</p>
+        </li>
+        <li>
+          <strong>第二步：吹纸巾分清送气与不送气（b/p、d/t、g/k）</strong>
+          <p>日语没有汉语这么强的送气区别。拿一张薄纸巾放在嘴前，发 b/d/g 纸不动，发 p/t/k 必须把纸吹飘起来，孩子一玩就会！</p>
+        </li>
+        <li>
+          <strong>第三步：唇齿音 f 与 ü 脱帽规则（ju/qu/xu）</strong>
+          <p>用“上牙轻碰下唇”改掉日语「ふ」的习惯，并牢记 j/q/x 遇到 ü 要擦掉两点但读音不变。</p>
+        </li>
+        <li>
+          <strong>第四步：把日语「ん」一分为二（-n vs -ng）</strong>
+          <p>前鼻音 -n 舌尖顶上牙龈，后鼻音 -ng 张口让舌根往后抬在喉鼻腔共鸣，配合易混 PK 台反复听辨。</p>
+        </li>
+        <li>
+          <strong>第五步：先平舌再卷舌（z/c/s → zh/ch/sh/r）</strong>
+          <p>先发稳平舌音，再用手掌向上卷的手势带动舌尖上翘；发 r 时先发 sh 再打开声带震动，彻底告别日语ラ行弹舌。</p>
+        </li>
+        <li>
+          <strong>⚠️ 重要红线：绝对不要用片假名标注拼音！</strong>
+          <p>片假名自带日语元音和无送气习惯，一旦标注会让口音固化。每天 5~10 分钟，用标准普通话原声 + 游戏化奖励，肌肉记忆自然形成。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========================================
+       闯关弹窗：3步科学闭环（先练 -> 辨音 -> 拼读）
+  ========================================= -->
+  <div class="modal-overlay" id="lessonModal">
+    <div class="lesson-modal-card">
+      <div class="lesson-modal-top">
+        <div class="lesson-stepper">
+          <div class="step-dot active" id="stepDot1">1. 先练什么</div>
+          <div class="step-line"></div>
+          <div class="step-dot" id="stepDot2">2. 听音辨别</div>
+          <div class="step-line"></div>
+          <div class="step-dot" id="stepDot3">3. 拼读通关</div>
+        </div>
+        <button class="modal-close-btn" id="closeLessonBtn" title="关闭">&times;</button>
+      </div>
+
+      <div class="lesson-modal-body" id="lessonModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 脚本按顺序加载 -->
+  <script src="js/data.js"></script>
+  <script src="js/audio_manifest.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
