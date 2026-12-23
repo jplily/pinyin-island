@@ -1,4 +1,4 @@
-// Auto-generated Pinyin Island Mandarin audio manifest (zh-CN-XiaoxiaoNeural, Tone 3/4 precision slowed)
+// Auto-generated Pinyin Island Mandarin audio manifest (Tone 1-4 precision studio)
 window.AUDIO_MANIFEST = {
   "欢迎来到拼音冒险岛！": {
     "normal": "assets/audio/p_001.mp3",
@@ -404,187 +404,187 @@ window.AUDIO_MANIFEST = {
     "normal": "assets/audio/p_101.mp3",
     "slow": "assets/audio/p_101_slow.mp3"
   },
-  "嗄": {
+  "坡": {
     "normal": "assets/audio/p_102.mp3",
     "slow": "assets/audio/p_102_slow.mp3"
   },
-  "阿": {
+  "婆": {
     "normal": "assets/audio/p_103.mp3",
     "slow": "assets/audio/p_103_slow.mp3"
   },
-  "啊！": {
+  "叵": {
     "normal": "assets/audio/p_104.mp3",
     "slow": "assets/audio/p_104_slow.mp3"
   },
-  "哦？": {
+  "破": {
     "normal": "assets/audio/p_105.mp3",
     "slow": "assets/audio/p_105_slow.mp3"
   },
-  "嚄": {
+  "格": {
     "normal": "assets/audio/p_106.mp3",
     "slow": "assets/audio/p_106_slow.mp3"
   },
-  "哦！": {
+  "葛": {
     "normal": "assets/audio/p_107.mp3",
     "slow": "assets/audio/p_107_slow.mp3"
   },
-  "婀": {
+  "个": {
     "normal": "assets/audio/p_108.mp3",
     "slow": "assets/audio/p_108_slow.mp3"
   },
-  "恶心": {
+  "姨": {
     "normal": "assets/audio/p_109.mp3",
     "slow": "assets/audio/p_109_slow.mp3"
   },
-  "姨": {
+  "意": {
     "normal": "assets/audio/p_110.mp3",
     "slow": "assets/audio/p_110_slow.mp3"
   },
-  "意": {
+  "无": {
     "normal": "assets/audio/p_111.mp3",
     "slow": "assets/audio/p_111_slow.mp3"
   },
-  "无": {
+  "雾": {
     "normal": "assets/audio/p_112.mp3",
     "slow": "assets/audio/p_112_slow.mp3"
   },
-  "雾": {
+  "玉": {
     "normal": "assets/audio/p_113.mp3",
     "slow": "assets/audio/p_113_slow.mp3"
   },
-  "玉": {
+  "波": {
     "normal": "assets/audio/p_114.mp3",
     "slow": "assets/audio/p_114_slow.mp3"
   },
-  "波": {
+  "摸": {
     "normal": "assets/audio/p_115.mp3",
     "slow": "assets/audio/p_115_slow.mp3"
   },
-  "坡": {
+  "佛": {
     "normal": "assets/audio/p_116.mp3",
     "slow": "assets/audio/p_116_slow.mp3"
   },
-  "摸": {
+  "得": {
     "normal": "assets/audio/p_117.mp3",
     "slow": "assets/audio/p_117_slow.mp3"
   },
-  "佛": {
+  "特": {
     "normal": "assets/audio/p_118.mp3",
     "slow": "assets/audio/p_118_slow.mp3"
   },
-  "得": {
+  "呢": {
     "normal": "assets/audio/p_119.mp3",
     "slow": "assets/audio/p_119_slow.mp3"
   },
-  "特": {
+  "你好": {
     "normal": "assets/audio/p_120.mp3",
     "slow": "assets/audio/p_120_slow.mp3"
   },
-  "呢": {
+  "勒": {
     "normal": "assets/audio/p_121.mp3",
     "slow": "assets/audio/p_121_slow.mp3"
   },
-  "你好": {
+  "基": {
     "normal": "assets/audio/p_122.mp3",
     "slow": "assets/audio/p_122_slow.mp3"
   },
-  "勒": {
+  "欺": {
     "normal": "assets/audio/p_123.mp3",
     "slow": "assets/audio/p_123_slow.mp3"
   },
-  "基": {
+  "希": {
     "normal": "assets/audio/p_124.mp3",
     "slow": "assets/audio/p_124_slow.mp3"
   },
-  "欺": {
+  "狮": {
     "normal": "assets/audio/p_125.mp3",
     "slow": "assets/audio/p_125_slow.mp3"
   },
-  "希": {
+  "资": {
     "normal": "assets/audio/p_126.mp3",
     "slow": "assets/audio/p_126_slow.mp3"
   },
-  "狮": {
+  "雌": {
     "normal": "assets/audio/p_127.mp3",
     "slow": "assets/audio/p_127_slow.mp3"
   },
-  "资": {
+  "次": {
     "normal": "assets/audio/p_128.mp3",
     "slow": "assets/audio/p_128_slow.mp3"
   },
-  "雌": {
+  "思": {
     "normal": "assets/audio/p_129.mp3",
     "slow": "assets/audio/p_129_slow.mp3"
   },
-  "次": {
+  "哀": {
     "normal": "assets/audio/p_130.mp3",
     "slow": "assets/audio/p_130_slow.mp3"
   },
-  "思": {
+  "掰": {
     "normal": "assets/audio/p_131.mp3",
     "slow": "assets/audio/p_131_slow.mp3"
   },
-  "哀": {
+  "白": {
     "normal": "assets/audio/p_132.mp3",
     "slow": "assets/audio/p_132_slow.mp3"
   },
-  "挨": {
+  "百": {
     "normal": "assets/audio/p_133.mp3",
     "slow": "assets/audio/p_133_slow.mp3"
   },
-  "矮": {
+  "拜": {
     "normal": "assets/audio/p_134.mp3",
     "slow": "assets/audio/p_134_slow.mp3"
   },
-  "爱": {
+  "飞": {
     "normal": "assets/audio/p_135.mp3",
     "slow": "assets/audio/p_135_slow.mp3"
   },
-  "诶": {
+  "肥": {
     "normal": "assets/audio/p_136.mp3",
     "slow": "assets/audio/p_136_slow.mp3"
   },
-  "诶？": {
+  "匪": {
     "normal": "assets/audio/p_137.mp3",
     "slow": "assets/audio/p_137_slow.mp3"
   },
-  "诶！": {
+  "肺": {
     "normal": "assets/audio/p_138.mp3",
     "slow": "assets/audio/p_138_slow.mp3"
   },
-  "诶。": {
+  "威": {
     "normal": "assets/audio/p_139.mp3",
     "slow": "assets/audio/p_139_slow.mp3"
   },
-  "威": {
+  "围": {
     "normal": "assets/audio/p_140.mp3",
     "slow": "assets/audio/p_140_slow.mp3"
   },
-  "围": {
+  "尾": {
     "normal": "assets/audio/p_141.mp3",
     "slow": "assets/audio/p_141_slow.mp3"
   },
-  "尾": {
+  "位": {
     "normal": "assets/audio/p_142.mp3",
     "slow": "assets/audio/p_142_slow.mp3"
   },
-  "位": {
+  "凹": {
     "normal": "assets/audio/p_143.mp3",
     "slow": "assets/audio/p_143_slow.mp3"
   },
-  "凹": {
+  "猫": {
     "normal": "assets/audio/p_144.mp3",
     "slow": "assets/audio/p_144_slow.mp3"
   },
-  "熬": {
+  "毛": {
     "normal": "assets/audio/p_145.mp3",
     "slow": "assets/audio/p_145_slow.mp3"
   },
-  "袄": {
+  "卯": {
     "normal": "assets/audio/p_146.mp3",
     "slow": "assets/audio/p_146_slow.mp3"
   },
-  "奥": {
+  "帽": {
     "normal": "assets/audio/p_147.mp3",
     "slow": "assets/audio/p_147_slow.mp3"
   },
@@ -592,284 +592,332 @@ window.AUDIO_MANIFEST = {
     "normal": "assets/audio/p_148.mp3",
     "slow": "assets/audio/p_148_slow.mp3"
   },
-  "偶？": {
+  "舟": {
     "normal": "assets/audio/p_149.mp3",
     "slow": "assets/audio/p_149_slow.mp3"
   },
-  "藕": {
+  "轴": {
     "normal": "assets/audio/p_150.mp3",
     "slow": "assets/audio/p_150_slow.mp3"
   },
-  "沤": {
+  "肘": {
     "normal": "assets/audio/p_151.mp3",
     "slow": "assets/audio/p_151_slow.mp3"
   },
-  "优": {
+  "皱": {
     "normal": "assets/audio/p_152.mp3",
     "slow": "assets/audio/p_152_slow.mp3"
   },
-  "油": {
+  "优": {
     "normal": "assets/audio/p_153.mp3",
     "slow": "assets/audio/p_153_slow.mp3"
   },
-  "友": {
+  "油": {
     "normal": "assets/audio/p_154.mp3",
     "slow": "assets/audio/p_154_slow.mp3"
   },
-  "右": {
+  "友": {
     "normal": "assets/audio/p_155.mp3",
     "slow": "assets/audio/p_155_slow.mp3"
   },
-  "耶": {
+  "右": {
     "normal": "assets/audio/p_156.mp3",
     "slow": "assets/audio/p_156_slow.mp3"
   },
-  "爷": {
+  "耶": {
     "normal": "assets/audio/p_157.mp3",
     "slow": "assets/audio/p_157_slow.mp3"
   },
-  "也": {
+  "爷": {
     "normal": "assets/audio/p_158.mp3",
     "slow": "assets/audio/p_158_slow.mp3"
   },
-  "叶": {
+  "也": {
     "normal": "assets/audio/p_159.mp3",
     "slow": "assets/audio/p_159_slow.mp3"
   },
-  "约": {
+  "叶": {
     "normal": "assets/audio/p_160.mp3",
     "slow": "assets/audio/p_160_slow.mp3"
   },
-  "月？": {
+  "约": {
     "normal": "assets/audio/p_161.mp3",
     "slow": "assets/audio/p_161_slow.mp3"
   },
-  "月": {
+  "靴": {
     "normal": "assets/audio/p_162.mp3",
     "slow": "assets/audio/p_162_slow.mp3"
   },
-  "儿": {
+  "学": {
     "normal": "assets/audio/p_163.mp3",
     "slow": "assets/audio/p_163_slow.mp3"
   },
-  "安": {
+  "血": {
     "normal": "assets/audio/p_164.mp3",
     "slow": "assets/audio/p_164_slow.mp3"
   },
-  "俺": {
+  "儿": {
     "normal": "assets/audio/p_165.mp3",
     "slow": "assets/audio/p_165_slow.mp3"
   },
-  "岸": {
+  "耳": {
     "normal": "assets/audio/p_166.mp3",
     "slow": "assets/audio/p_166_slow.mp3"
   },
-  "恩": {
+  "安": {
     "normal": "assets/audio/p_167.mp3",
     "slow": "assets/audio/p_167_slow.mp3"
   },
-  "本": {
+  "滩": {
     "normal": "assets/audio/p_168.mp3",
     "slow": "assets/audio/p_168_slow.mp3"
   },
-  "摁": {
+  "谈": {
     "normal": "assets/audio/p_169.mp3",
     "slow": "assets/audio/p_169_slow.mp3"
   },
-  "因": {
+  "毯": {
     "normal": "assets/audio/p_170.mp3",
     "slow": "assets/audio/p_170_slow.mp3"
   },
-  "银": {
+  "炭": {
     "normal": "assets/audio/p_171.mp3",
     "slow": "assets/audio/p_171_slow.mp3"
   },
-  "饮": {
+  "恩": {
     "normal": "assets/audio/p_172.mp3",
     "slow": "assets/audio/p_172_slow.mp3"
   },
-  "印": {
+  "分": {
     "normal": "assets/audio/p_173.mp3",
     "slow": "assets/audio/p_173_slow.mp3"
   },
-  "温": {
+  "坟": {
     "normal": "assets/audio/p_174.mp3",
     "slow": "assets/audio/p_174_slow.mp3"
   },
-  "文": {
+  "粉": {
     "normal": "assets/audio/p_175.mp3",
     "slow": "assets/audio/p_175_slow.mp3"
   },
-  "稳": {
+  "份": {
     "normal": "assets/audio/p_176.mp3",
     "slow": "assets/audio/p_176_slow.mp3"
   },
-  "问": {
+  "因": {
     "normal": "assets/audio/p_177.mp3",
     "slow": "assets/audio/p_177_slow.mp3"
   },
-  "晕": {
+  "音": {
     "normal": "assets/audio/p_178.mp3",
     "slow": "assets/audio/p_178_slow.mp3"
   },
-  "云": {
+  "银": {
     "normal": "assets/audio/p_179.mp3",
     "slow": "assets/audio/p_179_slow.mp3"
   },
-  "允": {
+  "饮": {
     "normal": "assets/audio/p_180.mp3",
     "slow": "assets/audio/p_180_slow.mp3"
   },
-  "运": {
+  "印": {
     "normal": "assets/audio/p_181.mp3",
     "slow": "assets/audio/p_181_slow.mp3"
   },
-  "昂": {
+  "温": {
     "normal": "assets/audio/p_182.mp3",
     "slow": "assets/audio/p_182_slow.mp3"
   },
-  "方": {
+  "文": {
     "normal": "assets/audio/p_183.mp3",
     "slow": "assets/audio/p_183_slow.mp3"
   },
-  "仰": {
+  "稳": {
     "normal": "assets/audio/p_184.mp3",
     "slow": "assets/audio/p_184_slow.mp3"
   },
-  "棒": {
+  "问": {
     "normal": "assets/audio/p_185.mp3",
     "slow": "assets/audio/p_185_slow.mp3"
   },
-  "朋": {
+  "晕": {
     "normal": "assets/audio/p_186.mp3",
     "slow": "assets/audio/p_186_slow.mp3"
   },
-  "冷": {
+  "云": {
     "normal": "assets/audio/p_187.mp3",
     "slow": "assets/audio/p_187_slow.mp3"
   },
-  "梦": {
+  "允": {
     "normal": "assets/audio/p_188.mp3",
     "slow": "assets/audio/p_188_slow.mp3"
   },
-  "英": {
+  "运": {
     "normal": "assets/audio/p_189.mp3",
     "slow": "assets/audio/p_189_slow.mp3"
   },
-  "明": {
+  "昂": {
     "normal": "assets/audio/p_190.mp3",
     "slow": "assets/audio/p_190_slow.mp3"
   },
-  "影": {
+  "方": {
     "normal": "assets/audio/p_191.mp3",
     "slow": "assets/audio/p_191_slow.mp3"
   },
-  "硬": {
+  "房": {
     "normal": "assets/audio/p_192.mp3",
     "slow": "assets/audio/p_192_slow.mp3"
   },
-  "东": {
+  "访": {
     "normal": "assets/audio/p_193.mp3",
     "slow": "assets/audio/p_193_slow.mp3"
   },
-  "红": {
+  "放": {
     "normal": "assets/audio/p_194.mp3",
     "slow": "assets/audio/p_194_slow.mp3"
   },
-  "懂": {
+  "逢": {
     "normal": "assets/audio/p_195.mp3",
     "slow": "assets/audio/p_195_slow.mp3"
   },
-  "动": {
+  "讽": {
     "normal": "assets/audio/p_196.mp3",
     "slow": "assets/audio/p_196_slow.mp3"
   },
-  "直": {
+  "凤": {
     "normal": "assets/audio/p_197.mp3",
     "slow": "assets/audio/p_197_slow.mp3"
   },
-  "纸": {
+  "英": {
     "normal": "assets/audio/p_198.mp3",
     "slow": "assets/audio/p_198_slow.mp3"
   },
-  "志": {
+  "形": {
     "normal": "assets/audio/p_199.mp3",
     "slow": "assets/audio/p_199_slow.mp3"
   },
-  "池": {
+  "醒": {
     "normal": "assets/audio/p_200.mp3",
     "slow": "assets/audio/p_200_slow.mp3"
   },
-  "尺": {
+  "姓": {
     "normal": "assets/audio/p_201.mp3",
     "slow": "assets/audio/p_201_slow.mp3"
   },
-  "翅": {
+  "东": {
     "normal": "assets/audio/p_202.mp3",
     "slow": "assets/audio/p_202_slow.mp3"
   },
-  "始": {
+  "通": {
     "normal": "assets/audio/p_203.mp3",
     "slow": "assets/audio/p_203_slow.mp3"
   },
-  "是": {
+  "同": {
     "normal": "assets/audio/p_204.mp3",
     "slow": "assets/audio/p_204_slow.mp3"
   },
-  "字": {
+  "桶": {
     "normal": "assets/audio/p_205.mp3",
     "slow": "assets/audio/p_205_slow.mp3"
   },
-  "疵": {
+  "痛": {
     "normal": "assets/audio/p_206.mp3",
     "slow": "assets/audio/p_206_slow.mp3"
   },
-  "词": {
+  "直": {
     "normal": "assets/audio/p_207.mp3",
     "slow": "assets/audio/p_207_slow.mp3"
   },
-  "此": {
+  "纸": {
     "normal": "assets/audio/p_208.mp3",
     "slow": "assets/audio/p_208_slow.mp3"
   },
-  "丝": {
+  "志": {
     "normal": "assets/audio/p_209.mp3",
     "slow": "assets/audio/p_209_slow.mp3"
   },
-  "死": {
+  "池": {
     "normal": "assets/audio/p_210.mp3",
     "slow": "assets/audio/p_210_slow.mp3"
   },
-  "一": {
+  "尺": {
     "normal": "assets/audio/p_211.mp3",
     "slow": "assets/audio/p_211_slow.mp3"
   },
-  "冤": {
+  "翅": {
     "normal": "assets/audio/p_212.mp3",
     "slow": "assets/audio/p_212_slow.mp3"
   },
-  "圆": {
+  "始": {
     "normal": "assets/audio/p_213.mp3",
     "slow": "assets/audio/p_213_slow.mp3"
   },
-  "远": {
+  "是": {
     "normal": "assets/audio/p_214.mp3",
     "slow": "assets/audio/p_214_slow.mp3"
   },
-  "院": {
+  "字": {
     "normal": "assets/audio/p_215.mp3",
     "slow": "assets/audio/p_215_slow.mp3"
   },
-  "音": {
+  "疵": {
     "normal": "assets/audio/p_216.mp3",
     "slow": "assets/audio/p_216_slow.mp3"
   },
-  "鹰": {
+  "词": {
     "normal": "assets/audio/p_217.mp3",
     "slow": "assets/audio/p_217_slow.mp3"
   },
-  "迎": {
+  "此": {
     "normal": "assets/audio/p_218.mp3",
     "slow": "assets/audio/p_218_slow.mp3"
+  },
+  "丝": {
+    "normal": "assets/audio/p_219.mp3",
+    "slow": "assets/audio/p_219_slow.mp3"
+  },
+  "死": {
+    "normal": "assets/audio/p_220.mp3",
+    "slow": "assets/audio/p_220_slow.mp3"
+  },
+  "一": {
+    "normal": "assets/audio/p_221.mp3",
+    "slow": "assets/audio/p_221_slow.mp3"
+  },
+  "月": {
+    "normal": "assets/audio/p_222.mp3",
+    "slow": "assets/audio/p_222_slow.mp3"
+  },
+  "冤": {
+    "normal": "assets/audio/p_223.mp3",
+    "slow": "assets/audio/p_223_slow.mp3"
+  },
+  "圆": {
+    "normal": "assets/audio/p_224.mp3",
+    "slow": "assets/audio/p_224_slow.mp3"
+  },
+  "远": {
+    "normal": "assets/audio/p_225.mp3",
+    "slow": "assets/audio/p_225_slow.mp3"
+  },
+  "院": {
+    "normal": "assets/audio/p_226.mp3",
+    "slow": "assets/audio/p_226_slow.mp3"
+  },
+  "鹰": {
+    "normal": "assets/audio/p_227.mp3",
+    "slow": "assets/audio/p_227_slow.mp3"
+  },
+  "迎": {
+    "normal": "assets/audio/p_228.mp3",
+    "slow": "assets/audio/p_228_slow.mp3"
+  },
+  "影": {
+    "normal": "assets/audio/p_229.mp3",
+    "slow": "assets/audio/p_229_slow.mp3"
+  },
+  "硬": {
+    "normal": "assets/audio/p_230.mp3",
+    "slow": "assets/audio/p_230_slow.mp3"
   }
 };

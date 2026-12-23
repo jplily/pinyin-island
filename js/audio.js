@@ -124,7 +124,8 @@ class PinyinVoiceEngine {
     this.stop();
     const manifest = window.AUDIO_MANIFEST || {};
     const entry = manifest[text];
-    const url = entry ? (slow ? entry.slow : entry.normal) : null;
+    const rawUrl = entry ? (slow ? entry.slow : entry.normal) : null;
+    const url = rawUrl ? `${rawUrl}?v=3` : null;
 
     if (url) {
       let audio = this.cache.get(url);
