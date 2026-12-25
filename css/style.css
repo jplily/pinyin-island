@@ -27,12 +27,30 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
 body {
   font-family: 'Nunito', 'M PLUS Rounded 1c', 'PingFang SC', 'Hiragino Sans', sans-serif;
   background: radial-gradient(circle at top right, #FEF3C7 0%, #FFFBF4 45%, #F0F9FF 100%);
   color: var(--text-main);
   min-height: 100vh;
+  min-height: 100dvh;
   padding-bottom: 60px;
+  overflow-x: hidden;
+}
+
+button,
+.alpha-tile,
+.lesson-node,
+.side-btn,
+.blind-opt-btn,
+.quiz-opt-card,
+.tone-pad-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body.hide-ja .ja-hint {
@@ -1829,6 +1847,454 @@ body.hide-ja .ja-hint {
   .modal-footer-actions {
     margin: 12px -16px 0;
     padding: 10px 16px 14px;
+  }
+}
+
+/* ========================================
+   多端自适应系统：电脑宽屏 / 平板 / 手机竖屏
+========================================= */
+
+/* 1. 电脑端宽屏（≥ 1024px）：更舒展、悬停反馈与宠物舞台吸顶 */
+@media (min-width: 1024px) {
+  .header-inner,
+  .daily-banner-wrap,
+  .main-nav,
+  .tab-panel {
+    max-width: 1180px;
+  }
+
+  .alpha-grid {
+    grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+    gap: 13px;
+  }
+
+  .lessons-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pet-layout {
+    grid-template-columns: 380px 1fr;
+  }
+
+  .pet-stage-card {
+    position: sticky;
+    top: 90px;
+  }
+
+  .lesson-modal-card {
+    max-width: 760px;
+  }
+
+  .tone-pad-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 仅在支持鼠标悬停的电脑端启用上浮 hover，避免手机点击后卡住态 */
+@media (hover: none) {
+  .nav-btn:hover,
+  .lesson-node:hover,
+  .alpha-tile:hover,
+  .quiz-opt-card:hover {
+    transform: none;
+  }
+}
+
+/* 2. 平板端（641px ~ 1023px） */
+@media (max-width: 1023px) and (min-width: 641px) {
+  .header-inner,
+  .daily-banner-wrap,
+  .main-nav,
+  .tab-panel {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .nav-btn {
+    min-width: 120px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .alpha-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .lessons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contrast-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 3. 手机端（≤ 640px，iPhone / Android 竖屏原生 App 体验） */
+@media (max-width: 640px) {
+  body {
+    /* 为手机底部常驻导航栏 + 安全区预留空间 */
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 顶部状态栏更紧凑，不再霸占 1/4 屏 */
+  .header-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    font-size: 1.05rem;
+  }
+
+  .brand-text p {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .header-stats {
+    width: 100%;
+    gap: 5px;
+    justify-content: space-between;
+  }
+
+  .stat-chip {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+    gap: 3px;
+  }
+
+  .lang-toggle-btn {
+    padding: 4px 9px;
+    font-size: 0.74rem;
+    margin-left: auto;
+  }
+
+  /* 每日打卡条手机紧凑排布 */
+  .daily-banner-wrap {
+    margin-top: 10px;
+    padding: 0 12px;
+  }
+
+  .daily-banner {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .daily-left {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  .daily-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .daily-progress-bar {
+    flex: 1;
+    width: auto;
+  }
+
+  /* 手机端切换为底部常驻 5 格 Tab Bar（原生 App 体验，小朋友一眼全看到！） */
+  .main-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 2px solid #F1F5F9;
+    box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+    z-index: 900;
+    max-width: none;
+  }
+
+  .nav-inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .nav-btn {
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.68rem;
+    border-radius: 12px;
+    border-width: 1.5px;
+    box-shadow: none;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .nav-btn > span:first-child {
+    font-size: 1.15rem;
+  }
+
+  .nav-btn .nav-pill {
+    display: none;
+  }
+
+  .nav-btn.active {
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.28);
+  }
+
+  /* 内容区边距与字号适配 */
+  .tab-panel {
+    margin-top: 12px;
+    padding: 0 12px;
+  }
+
+  .section-intro {
+    margin-bottom: 12px;
+  }
+
+  .section-intro h2 {
+    font-size: 1.18rem;
+  }
+
+  .section-intro p {
+    font-size: 0.84rem;
+  }
+
+  .alpha-summary-card {
+    padding: 12px 14px;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .alpha-summary-left {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .alpha-summary-title {
+    font-size: 0.96rem;
+  }
+
+  .medal-summary-row {
+    gap: 5px;
+  }
+
+  .medal-pill {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  #startNextAlphaBtn {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+  }
+
+  .alpha-group-card,
+  .island-card,
+  .blind-test-card,
+  .pet-stage-card,
+  .shop-card,
+  .guide-card {
+    padding: 14px 12px;
+    border-radius: 18px;
+  }
+
+  /* 手机每行稳稳排 3 个大拼音方块，不留尴尬空白 */
+  .alpha-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .alpha-tile {
+    padding: 10px 4px;
+    border-radius: 14px;
+  }
+
+  .alpha-symbol {
+    font-size: 1.48rem;
+  }
+
+  .alpha-emoji {
+    font-size: 1.05rem;
+  }
+
+  .alpha-status {
+    font-size: 0.66rem;
+  }
+
+  /* 难点闯关 & 易混 PK 台防溢出 */
+  .lessons-grid,
+  .contrast-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .blind-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .blind-header .btn-3d {
+    width: 100%;
+  }
+
+  .blind-options {
+    gap: 10px;
+  }
+
+  .blind-opt-btn {
+    padding: 12px 8px;
+  }
+
+  .blind-opt-btn .opt-py {
+    font-size: 1.28rem;
+  }
+
+  .food-grid,
+  .accessory-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .pet-stage {
+    height: 210px;
+  }
+
+  /* 手机弹窗：底部全宽圆角抽屉，兼顾 iOS 安全区 */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .lesson-modal-card {
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    padding: 12px 14px 0;
+  }
+
+  .lesson-modal-top {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .step-dot {
+    font-size: 0.72rem;
+    padding: 4px 8px;
+  }
+
+  .step-line {
+    width: 8px;
+  }
+
+  .medal-ladder {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .medal-step {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 4px;
+    font-size: 0.7rem;
+  }
+
+  .medal-step-icon {
+    font-size: 1.15rem;
+  }
+
+  .modal-hero-row {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .modal-big-pinyin {
+    font-size: 1.65rem;
+  }
+
+  .tone-pad-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+
+  .tone-pad-label {
+    font-size: 1.28rem;
+  }
+
+  .echo-mirror-card {
+    padding: 10px 10px;
+    border-radius: 16px;
+  }
+
+  .echo-mirror-title {
+    font-size: 0.94rem;
+  }
+
+  .mirror-actions {
+    gap: 8px;
+  }
+
+  .btn-mic-big,
+  .btn-compare-big {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 0.96rem;
+  }
+
+  .btn-myvoice-mini {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+
+  .blend-stage {
+    padding: 14px 10px;
+  }
+
+  .pinyin-block {
+    min-width: 62px;
+    padding: 10px 12px;
+    font-size: 1.35rem;
+  }
+
+  .blend-word-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .alpha-bottom-actions,
+  .modal-footer-actions {
+    margin: 10px -14px 0;
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    gap: 8px;
+  }
+
+  .alpha-bottom-actions .btn-3d,
+  .modal-footer-actions .btn-3d {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.92rem;
   }
 }
 
